@@ -1,0 +1,30 @@
+# Local build of NexusTerm from the working tree (no download).
+# Usage: cd packaging/arch-local && makepkg -f && sudo pacman -U nexus-term-*.pkg.tar.zst
+pkgname=nexus-term
+pkgver=0.4.0
+pkgrel=1
+pkgdesc="Modern multiplatform SSH, SFTP, and terminal manager built with Tauri v2"
+arch=('x86_64')
+url="https://github.com/k4p3/Nexus-Term"
+license=('GPL-3.0-or-later')
+depends=('gtk3' 'webkit2gtk-4.1' 'libappindicator-gtk3' 'openssl' 'hicolor-icon-theme')
+makedepends=('rust' 'nodejs' 'pnpm' 'base-devel')
+optdepends=('openssh: For system ssh-agent and ssh-add integration')
+options=('!lto')
+
+_root="$(cd "$startdir/../.." && pwd)"
+
+build() {
+  cd "$_root"
+  pnpm install --frozen-lockfile
+  pnpm tauri build --no-bundle
+}
+
+package() {
+  cd "$_root"
+  install -Dm755 src-tauri/target/release/nexus-term "$pkgdir/usr/bin/nexus-term"
+  install -Dm644 packaging/aur/dev.nexusterm.app.desktop "$pkgdir/usr/share/applications/dev.nexusterm.app.desktop"
+  install -Dm644 src-tauri/icons/128x128.png "$pkgdir/usr/share/icons/hicolor/128x128/apps/dev.nexusterm.app.png"
+  install -Dm644 src-tauri/icons/32x32.png "$pkgdir/usr/share/icons/hicolor/32x32/apps/dev.nexusterm.app.png"
+  install -Dm644 src-tauri/icons/icon.png "$pkgdir/usr/share/icons/hicolor/512x512/apps/dev.nexusterm.app.png"
+}

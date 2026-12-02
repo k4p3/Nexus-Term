@@ -50,3 +50,8 @@ site/assets/img/
 *.pkg.tar.zst
 pkg/
 
+
+# Artefactos de compilación local del paquete Arch
+packaging/arch-local/*.pkg.tar.zst
+packaging/arch-local/pkg/
+packaging/arch-local/src/
