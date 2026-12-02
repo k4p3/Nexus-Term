@@ -1,0 +1,6 @@
+# Excluir archivos de flujo SDD/IA de los tarballs de código fuente (git archive / GitHub)
+.agents/ export-ignore
+.claude/ export-ignore
+openspec/ export-ignore
+AGENTS.md export-ignore
+skills-lock.json export-ignore
